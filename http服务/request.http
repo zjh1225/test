@@ -1,0 +1,11 @@
+# POST http://localhost:98/api/v1/resource
+
+# Content-Type: application/json
+
+# {
+#     "name": "example",
+#     "description": "This is an example request"
+# }
+
+
+GET http://localhost:98/get?name=example

@@ -1,0 +1,14 @@
+POST http://localhost:3000/send/mail
+Content-Type: application/json
+
+
+{
+  "to": "1668300598@qq.com",
+  "subject": "Test Email",
+  "text": "老毕111等"
+    
+}
+
+
+
+

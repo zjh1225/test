@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <button id="getAjax">GET</button>
+        <button id="postAjax">POST</button>
+        <button id="addAjax">ADD</button>
+        <input id="name" type="text">
+        <input id="pwd" type="text">
+
+
+
+    </div>
+    <script src="https://cdn.bootcss.com/jquery/3.4.1/jquery.min.js"></script>
+    <script>
+        $(function () {
+            var token = '';
+            $('#getAjax').click(function () {
+                $.ajax({
+                    url: 'http://localhost:1225/api/login',
+                    type: 'POST',
+                    data: {
+                        username: 'admin',
+                        age: 20
+                    },
+                    success: function (res) {
+                        token = res.token;
+                        console.log('GET请求成功:', res);
+                    },
+                })
+            });
+            $('#postAjax').click(function () {
+                $.ajax({
+                    url: 'http://localhost:1225/list',
+                    type: 'GET',
+                    headers: {
+                        Authorization: 'bearer ' + token
+                    },
+                    success: function (res) {
+                        console.log('GET请求成功:', res);
+                    },
+                })
+            });
+            $('#addAjax').click(function () {
+                $.ajax({
+                    url: 'http://localhost:1225/add',
+                    type: 'POST',
+                    headers: {
+                        Authorization: 'bearer ' + token
+                    },
+                    data: {
+                        username: $('#name').val() || 'testuser',
+                        password: $('#pwd').val() || 'testpwd'
+                    },
+                    success: function (res) {
+                        console.log('GET请求成功:', res);
+                    },
+                })
+            })
+
+
+
+        })
+    </script>
+
+</body>
+
+</html>
